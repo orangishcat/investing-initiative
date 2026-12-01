@@ -4,9 +4,9 @@
 
 @theme {
     --color-text: oklch(14.85% 0.034 159.07);
-    --color-background-50: oklch(0.98 0.0156 86.43);
-    --color-background-100: oklch(0.953 0.0156 86.43);
-    --color-background-110: oklch(0.94 0.0156 86.43);
+    --color-background-50: oklch(0.99 0.0156 86.43);
+    --color-background-100: oklch(0.97 0.0156 86.43);
+    --color-background-110: oklch(0.955 0.0156 86.43);
     --color-background-120: oklch(0.93 0.025 86.43);
     --color-background: var(--color-background-100);
     --color-primary: oklch(0.3609 0.0591 191.51);
@@ -77,7 +77,9 @@ body {
     font-family:
         "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
         Arial, sans-serif;
+}
 
+body {
     /* paper texture (todo: change to a better one) */
     background:
         repeating-linear-gradient(
@@ -94,5 +96,25 @@ body {
             transparent 1px,
             transparent 7px
         ),
-        #f4efe4;
+        var(--color-background-100);
+}
+
+.paper-110 {
+    /* paper texture (todo: change to a better one) */
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.012) 0px,
+            rgba(0, 0, 0, 0.012) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.008) 0px,
+            rgba(0, 0, 0, 0.008) 1px,
+            transparent 1px,
+            transparent 7px
+        ),
+        var(--color-background-110);
 }

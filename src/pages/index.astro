@@ -1,7 +1,8 @@
 ---
 import Img from "../components/Img.astro";
 import Layout from "../components/Layout.astro";
-import banner from "../assets/banner.jpg";
+import banner from "../assets/photos/banner.jpg";
+import torres from "../assets/photos/torres.jpg";
 import Button from "../components/Button.astro";
 ---
 
@@ -26,7 +27,7 @@ import Button from "../components/Button.astro";
         <p class="text-caption text-center">Add a caption here</p>
       </div>
     </div>
-    <div class="bg-background-110 w-full flex flex-col place-items-center justify-center gap-16 px-16 pt-24 pb-64">
+    <div class="paper-110 w-full flex flex-col place-items-center justify-center gap-16 px-16 pt-24 pb-64">
       <h1 class="text-center">Our plan</h1>
       <div
         class="flex flex-col gap-32 *:odd:-rotate-1 *:even:rotate-1 *:relative *:max-w-7xl *:grid *:grid-rows-2 *:md:grid-rows-1
@@ -50,7 +51,7 @@ import Button from "../components/Button.astro";
           <!-- right -->
           <div>
             <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-green-300/40 rotate-3 w-32 h-8"></div>
-            <Img src={banner} class="rounded-xl" />
+            <Img src={torres} class="rounded-xl" />
             <p class="text-caption text-center">Add a caption here</p>
           </div>
           <svg
