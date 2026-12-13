@@ -1,0 +1,56 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@theme {
+    /* Generated accent color palettes. */
+    --color-accent-200: oklch(0.3609 0.0591 191.51);
+    --color-accent-600: oklch(0.6 0.1 165);
+    /* Generated gray color palettes. */
+    --color-white: oklch(0.99 0.0156 86.43);
+    --color-gray-50: oklch(0.97 0.0156 86.43);
+    --color-gray-100: oklch(0.955 0.0156 86.43);
+    --color-gray-200: oklch(0.93 0.025 86.43);
+    --color-gray-800: oklch(0.2611 0.002 144.75);
+    --color-gray-900: oklch(0.2297 0.002 144.75);
+}
+
+body {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.012) 0px,
+            rgba(0, 0, 0, 0.012) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.008) 0px,
+            rgba(0, 0, 0, 0.008) 1px,
+            transparent 1px,
+            transparent 7px
+        ),
+        var(--color-gray-50);
+}
+
+#starlight__sidebar,
+header {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.012) 0px,
+            rgba(0, 0, 0, 0.012) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.008) 0px,
+            rgba(0, 0, 0, 0.008) 1px,
+            transparent 1px,
+            transparent 7px
+        ),
+        var(--color-gray-100);
+}
