@@ -42,7 +42,8 @@ import Button from "../components/Button.astro";
     <div class="paper-110 w-full flex flex-col place-items-center justify-center gap-16 pt-24 pb-64">
       <h1 class="text-center">Our plan</h1>
       <div
-        class="flex flex-col gap-32 [&_.isolate]:odd:-rotate-1 [&_.isolate]:even:rotate-1 [&_.isolate]:relative [&_.isolate]:flex
+        data-plan
+        class="relative flex flex-col gap-32 [&_.isolate]:relative [&_.isolate]:flex
       [&_.isolate]:place-items-center [&_.isolate]:max-w-2xl [&_.isolate]:px-24 [&_.isolate]:py-16 [&_.isolate]:gap-18 [&_.isolate]:bg-background-50 [&_.isolate]:rounded-xl"
       >
         <div class="relative">
@@ -67,7 +68,7 @@ import Button from "../components/Button.astro";
               <Img src={photo} class="w-full h-full object-cover" />
             ))}
           </div>
-          <div class="isolate ml-32 my-32">
+          <div data-plan-step class="isolate ml-32 my-32">
             <!-- left -->
             <div class="space-y-6">
               <h2 class="font-chango text-shadow-xl text-8xl mr-6">
@@ -82,33 +83,14 @@ import Button from "../components/Button.astro";
                 <Button>See what we're up to</Button>
               </div>
             </div>
-            <!-- right -->
-            <svg
-              class="pointer-events-none absolute top-full left-0 h-48 w-full overflow-visible text-secondary"
-              viewBox="0 0 1000 192"
-              preserveAspectRatio="none"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M250 0 C250 96 750 96 750 192"
-                stroke-dasharray="8 9"
-                vector-effect="non-scaling-stroke"
-              />
-              <path
-                d="M740 178 L750 192 L760 178"
-                vector-effect="non-scaling-stroke"
-              />
-            </svg>
           </div>
         </div>
-        <div class="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 place-items-center px-40 py-32 gap-24">
+        <div
+          data-plan-step
+          class="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 place-items-center px-40 py-32 gap-24"
+        >
           <!-- left -->
-          <div class="p-6 pb-2 rounded-lg bg-white space-y-2">
+          <div class="relative p-6 pb-2 rounded-lg bg-white space-y-2">
             <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-100/80 -rotate-5 w-32 h-8"></div>
             <Img src={torres} class="rounded-xl" />
             <p class="text-caption text-center">Add a caption here</p>
@@ -126,29 +108,11 @@ import Button from "../components/Button.astro";
               <Button>See what we're up to</Button>
             </div>
           </div>
-          <svg
-            class="pointer-events-none absolute top-full left-0 h-48 w-full overflow-visible text-secondary"
-            viewBox="0 0 1000 192"
-            preserveAspectRatio="none"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M750 0 C750 96 250 96 250 192"
-              stroke-dasharray="8 9"
-              vector-effect="non-scaling-stroke"
-            />
-            <path
-              d="M240 178 L250 192 L260 178"
-              vector-effect="non-scaling-stroke"
-            />
-          </svg>
         </div>
-        <div class="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 place-items-center px-40 py-32 gap-18">
+        <div
+          data-plan-step
+          class="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 place-items-center px-40 py-32 gap-18"
+        >
           <!-- left -->
           <div class="space-y-6">
             <h2 class="font-chango text-shadow-xl text-8xl">
@@ -164,13 +128,74 @@ import Button from "../components/Button.astro";
             </div>
           </div>
           <!-- right -->
-          <div>
+          <div class="relative p-6 pb-2 rounded-lg bg-white space-y-2">
             <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-lime-300/40 rotate-3 w-32 h-8"></div>
             <Img src={banner} class="rounded-xl" />
             <p class="text-caption text-center">Add a caption here</p>
           </div>
         </div>
+        <svg
+          data-plan-arrows
+          class="pointer-events-none absolute inset-0 size-full overflow-visible text-secondary"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        ></svg>
       </div>
     </div>
   </div>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const HEAD_LENGTH = 14;
+    const HEAD_SPREAD = 0.6;
+    const GAP = 8;
+
+    const plan = document.querySelector<HTMLElement>("[data-plan]")!;
+    const svg = plan.querySelector<SVGSVGElement>("[data-plan-arrows]")!;
+    const steps = Array.from(
+      plan.querySelectorAll<HTMLElement>("[data-plan-step]"),
+    );
+
+    const path = (d: string, dashed = false) => {
+      const el = document.createElementNS(SVG_NS, "path");
+      el.setAttribute("d", d);
+      if (dashed) el.setAttribute("stroke-dasharray", "8 9");
+      return el;
+    };
+
+    const draw = () => {
+      const origin = plan.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${origin.width} ${origin.height}`);
+
+      const elements = steps.slice(0, -1).flatMap((step, i) => {
+        const from = step.getBoundingClientRect();
+        const to = steps[i + 1].getBoundingClientRect();
+        const startFraction = i % 2 === 0 ? 0.25 : 0.75;
+        const sx = from.left - origin.left + from.width * startFraction;
+        const sy = from.bottom - origin.top;
+        const ex = to.left - origin.left + to.width * (1 - startFraction);
+        const ey = to.top - origin.top - GAP;
+        const bend = (ey - sy) / 2;
+        const left = -Math.PI / 2 - HEAD_SPREAD;
+        const right = -Math.PI / 2 + HEAD_SPREAD;
+        return [
+          path(
+            `M${sx} ${sy} C${sx} ${sy + bend} ${ex} ${ey - bend} ${ex} ${ey}`,
+            true,
+          ),
+          path(
+            `M${ex + HEAD_LENGTH * Math.cos(left)} ${ey + HEAD_LENGTH * Math.sin(left)} L${ex} ${ey} L${ex + HEAD_LENGTH * Math.cos(right)} ${ey + HEAD_LENGTH * Math.sin(right)}`,
+          ),
+        ];
+      });
+      svg.replaceChildren(...elements);
+    };
+
+    new ResizeObserver(draw).observe(plan);
+    draw();
+  </script>
 </Layout>
