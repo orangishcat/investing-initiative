@@ -118,3 +118,7 @@ body {
         ),
         var(--color-background-110);
 }
+
+a {
+    @apply hover:underline hover:text-gray-600;
+}
