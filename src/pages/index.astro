@@ -4,6 +4,17 @@ import Layout from "../components/Layout.astro";
 import banner from "../assets/photos/banner.jpg";
 import torres from "../assets/photos/torres.jpg";
 import goodPhoto from "../assets/photos/cupertino night market/01.jpeg";
+import night1 from "../assets/photos/cupertino night market/night-1.avif";
+import night2 from "../assets/photos/cupertino night market/night-2.avif";
+import night3 from "../assets/photos/cupertino night market/night-3.avif";
+import night4 from "../assets/photos/cupertino night market/night-4.avif";
+import night5 from "../assets/photos/cupertino night market/night-5.avif";
+import night6 from "../assets/photos/cupertino night market/night-6.avif";
+import night7 from "../assets/photos/cupertino night market/night-7.avif";
+import night8 from "../assets/photos/cupertino night market/night-8.avif";
+import night9 from "../assets/photos/cupertino night market/night-9.avif";
+import night10 from "../assets/photos/cupertino night market/night-10.avif";
+import night11 from "../assets/photos/cupertino night market/night-11.avif";
 import Button from "../components/Button.astro";
 ---
 
@@ -28,54 +39,72 @@ import Button from "../components/Button.astro";
         <p class="text-caption text-center">Add a caption here</p>
       </div>
     </div>
-    <div class="paper-110 w-full flex flex-col place-items-center justify-center gap-16 px-16 pt-24 pb-64">
+    <div class="paper-110 w-full flex flex-col place-items-center justify-center gap-16 pt-24 pb-64">
       <h1 class="text-center">Our plan</h1>
       <div
-        class="flex flex-col gap-32 *:odd:-rotate-1 *:even:rotate-1 *:relative *:max-w-7xl *:grid *:grid-rows-2 *:md:grid-rows-1
-      *:md:grid-cols-2 *:place-items-center *:m-8 *:px-24 *:py-16 *:gap-18 *:bg-background-50 *:rounded-xl"
+        class="flex flex-col gap-32 [&_.isolate]:odd:-rotate-1 [&_.isolate]:even:rotate-1 [&_.isolate]:relative [&_.isolate]:flex
+      [&_.isolate]:place-items-center [&_.isolate]:max-w-2xl [&_.isolate]:px-24 [&_.isolate]:py-16 [&_.isolate]:gap-18 [&_.isolate]:bg-background-50 [&_.isolate]:rounded-xl"
       >
-        <div>
-          <!-- left -->
-          <div class="space-y-6">
-            <h2 class="font-chango text-shadow-xl text-8xl mr-6">
-              01 <span class="text-eyebrow">Data collection</span>
-            </h2>
-            <p class="text-lead">
-              We <ac>run polls</ac> and <ac>survey the community</ac> to
-              understand the financial literacy perspective of members of our
-              community.
-            </p>
-            <div class="flex gap-4">
-              <Button>See what we're up to</Button>
-            </div>
-          </div>
-          <!-- right -->
-          <div>
-            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-green-300/40 rotate-3 w-32 h-8"></div>
-            <Img src={goodPhoto} class="rounded-xl" />
-            <p class="text-caption text-center">Add a caption here</p>
-          </div>
-          <svg
-            class="pointer-events-none absolute top-full left-0 h-48 w-full overflow-visible text-secondary"
-            viewBox="0 0 1000 192"
-            preserveAspectRatio="none"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+        <div class="relative">
+          <div
+            class="absolute inset-0 overflow-hidden grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 pointer-events-none"
             aria-hidden="true"
+            style="filter: brightness(0.5);"
           >
-            <path
-              d="M250 0 C250 96 750 96 750 192"
-              stroke-dasharray="8 9"
-              vector-effect="non-scaling-stroke"
-            />
-            <path
-              d="M740 178 L750 192 L760 178"
-              vector-effect="non-scaling-stroke"
-            />
-          </svg>
+            {[
+              night1,
+              night2,
+              night3,
+              night4,
+              night5,
+              night6,
+              night7,
+              night8,
+              night9,
+              night10,
+              night11,
+            ].map((photo) => (
+              <Img src={photo} class="w-full h-full object-cover" />
+            ))}
+          </div>
+          <div class="isolate ml-32 my-32">
+            <!-- left -->
+            <div class="space-y-6">
+              <h2 class="font-chango text-shadow-xl text-8xl mr-6">
+                01 <span class="text-eyebrow">Data collection</span>
+              </h2>
+              <p class="text-lead">
+                We <ac>run polls</ac> and <ac>survey the community</ac> to
+                understand the financial literacy perspective of members of our
+                community.
+              </p>
+              <div class="flex gap-4">
+                <Button>See what we're up to</Button>
+              </div>
+            </div>
+            <!-- right -->
+            <svg
+              class="pointer-events-none absolute top-full left-0 h-48 w-full overflow-visible text-secondary"
+              viewBox="0 0 1000 192"
+              preserveAspectRatio="none"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M250 0 C250 96 750 96 750 192"
+                stroke-dasharray="8 9"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                d="M740 178 L750 192 L760 178"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
         </div>
         <div class="grid grid-rows-2 md:grid-rows-1 md:grid-cols-2 place-items-center px-40 py-32 gap-24">
           <!-- left -->
