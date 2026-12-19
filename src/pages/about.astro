@@ -1,0 +1,77 @@
+---
+import Img from "../components/Img.astro";
+import Layout from "../components/Layout.astro";
+import atharv from "../assets/photos/headshots/atharv.avif";
+import caroline from "../assets/photos/headshots/caroline.avif";
+import clarissa from "../assets/photos/headshots/clarissa.avif";
+import emily from "../assets/photos/headshots/emily.avif";
+import jyo from "../assets/photos/headshots/jyo.avif";
+import timmy from "../assets/photos/headshots/timmy.avif";
+import sophie from "../assets/photos/headshots/sophie.avif";
+
+const rowClasses =
+  "flex place-items-center justify-center gap-12 *:w-70 *:p-4 *:bg-background-120 *:rounded [&>div>div]:pt-2 [&>div>div]:px-2 [&>div>div>p]:mt-2";
+---
+
+<Layout>
+  <div class="text-center pt-24 pb-48 space-y-12 [&_h3]:text-xl [&_h4]:text-base">
+    <h1>Our team</h1>
+    <div class="space-y-20">
+      <div class={rowClasses}>
+        <div>
+          <Img src={sophie} />
+          <div>
+            <h3>Sophie Lu</h3>
+            <h4>Founder</h4>
+          </div>
+        </div>
+        <div>
+          <Img src={clarissa} />
+          <div>
+            <h3>Clarissa Tick</h3>
+            <h4>Cofounder</h4>
+          </div>
+        </div>
+
+        <div>
+          <Img src={caroline} />
+          <div>
+            <h3>Caroline Zhang</h3>
+            <h4>Cofounder</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class={rowClasses}>
+        <div>
+          <Img src={timmy} />
+          <div>
+            <h3>Timothy Liu</h3>
+            <h4>Director of Tech</h4>
+          </div>
+        </div>
+        <div>
+          <Img src={atharv} />
+          <div>
+            <h3>Atharv Shanbhag</h3>
+            <h4>Director of Projects</h4>
+          </div>
+        </div>
+        <div>
+          <Img src={emily} />
+          <div>
+            <h3>Emily Nguyen</h3>
+            <h4>Co-director of Marketing</h4>
+          </div>
+        </div>
+        <div>
+          <Img src={jyo} />
+          <div>
+            <h3>Jyotirmaya Bajpayee</h3>
+            <h4>Co-director of Marketing</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
