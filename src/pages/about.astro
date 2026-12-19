@@ -7,75 +7,68 @@ import clarissa from "../assets/photos/headshots/clarissa.avif";
 import emily from "../assets/photos/headshots/emily.avif";
 import jyo from "../assets/photos/headshots/jyo.avif";
 import timmy from "../assets/photos/headshots/timmy.avif";
-import placeholder from "../assets/photos/placeholder.jpg";
+import sophie from "../assets/photos/headshots/sophie.avif";
 
 const rowClasses =
   "flex place-items-center justify-center gap-12 *:w-70 *:p-4 *:bg-background-120 *:rounded [&>div>div]:pt-2 [&>div>div]:px-2 [&>div>div>p]:mt-2";
 ---
 
 <Layout>
-  <div class="text-center pt-24 pb-48 space-y-12">
+  <div class="text-center pt-24 pb-48 space-y-12 [&_h3]:text-xl [&_h4]:text-base">
     <h1>Our team</h1>
-    <div class="space-y-16">
+    <div class="space-y-20">
       <div class={rowClasses}>
         <div>
-          <Img src={placeholder} />
+          <Img src={sophie} />
           <div>
-            <h3>Sophie</h3>
-            <h4>Role 1</h4>
-            <p>Text here</p>
+            <h3>Sophie Lu</h3>
+            <h4>Founder</h4>
           </div>
         </div>
         <div>
           <Img src={clarissa} />
           <div>
-            <h3>Clarissa</h3>
-            <h4>Role 2</h4>
-            <p>Text here</p>
+            <h3>Clarissa Tick</h3>
+            <h4>Cofounder</h4>
           </div>
         </div>
 
         <div>
           <Img src={caroline} />
           <div>
-            <h3>Caroline</h3>
-            <h4>Role 3</h4>
-            <p>Text here</p>
-          </div>
-        </div>
-        <div>
-          <Img src={timmy} />
-          <div>
-            <h3>Timothy</h3>
-            <h4>Role 4</h4>
-            <p>Text here</p>
+            <h3>Caroline Zhang</h3>
+            <h4>Cofounder</h4>
           </div>
         </div>
       </div>
 
       <div class={rowClasses}>
         <div>
-          <Img src={emily} />
+          <Img src={timmy} />
           <div>
-            <h3>Emily</h3>
-            <h4>Role 5</h4>
-            <p>Text here</p>
-          </div>
-        </div>
-        <div>
-          <Img src={jyo} />
-          <div>
-            <h3>Jyo</h3>
-            <h4>Role 6</h4>
-            <p>Text here</p>
+            <h3>Timothy Liu</h3>
+            <h4>Director of Tech</h4>
           </div>
         </div>
         <div>
           <Img src={atharv} />
           <div>
-            <h3>Atharv</h3>
-            <h4>Role 7</h4>
-            <p>Text here</p>
+            <h3>Atharv Shanbhag</h3>
+            <h4>Director of Projects</h4>
+          </div>
+        </div>
+        <div>
+          <Img src={emily} />
+          <div>
+            <h3>Emily Nguyen</h3>
+            <h4>Co-director of Marketing</h4>
+          </div>
+        </div>
+        <div>
+          <Img src={jyo} />
+          <div>
+            <h3>Jyotirmaya Bajpayee</h3>
+            <h4>Co-director of Marketing</h4>
           </div>
         </div>
       </div>
