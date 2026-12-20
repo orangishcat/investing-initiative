@@ -27,11 +27,20 @@ import Button from "../components/Button.astro";
           Financial literacy <span class="text-secondary">for all</span>
         </h1>
         <p class="text-lead">
-          We want to bring a <ac>financial literacy curriculum</ac> into school
-          districts by 2032 to help students understand how to manage money
-          effectively.
+          We want to bring a <ac>financial literacy curriculum</ac> into the{" "}
+          <a
+            href="https://www.fuhsd.org/"
+            target="_blank"
+            class="text-accent font-bold underline"
+          >
+            FUHSD school district
+          </a>{" "}
+          by 2032 to help students understand how to manage money effectively.
         </p>
-        <Button>See what we're up to</Button>
+        <div class="flex gap-4">
+          <Button>About</Button>
+          <Button theme="ghost">Work with us</Button>
+        </div>
       </div>
       <!-- right -->
       <div>
